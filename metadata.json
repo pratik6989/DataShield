@@ -1,0 +1,6 @@
+{
+  "name": "DataShield",
+  "description": "Personal data intrusion monitor with 2-SMS warning alerts and automatic emergency contact calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
