@@ -50,6 +50,7 @@ data class EmergencySettings(
     val maskPhoneInLogs: Boolean = false,
     val includeDetailsInSms: Boolean = true,
     val strictUnknownAppWatch: Boolean = false,
+    val isUpgradeUnlocked: Boolean = false,
 ) {
     val hasEmergencyContact: Boolean
         get() = contactPhone.trim().isNotEmpty()

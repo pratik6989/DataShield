@@ -32,6 +32,7 @@ class SettingsRepository(private val context: Context) {
         val MASK_PHONE_IN_LOGS = booleanPreferencesKey("mask_phone_in_logs")
         val INCLUDE_DETAILS_IN_SMS = booleanPreferencesKey("include_details_in_sms")
         val STRICT_UNKNOWN_APP_WATCH = booleanPreferencesKey("strict_unknown_app_watch")
+        val IS_UPGRADE_UNLOCKED = booleanPreferencesKey("is_upgrade_unlocked")
     }
 
     val settingsFlow: Flow<EmergencySettings> = context.dataGuardDataStore.data.map { prefs ->
@@ -54,6 +55,7 @@ class SettingsRepository(private val context: Context) {
             maskPhoneInLogs = prefs[Keys.MASK_PHONE_IN_LOGS] ?: false,
             includeDetailsInSms = prefs[Keys.INCLUDE_DETAILS_IN_SMS] ?: true,
             strictUnknownAppWatch = prefs[Keys.STRICT_UNKNOWN_APP_WATCH] ?: false,
+            isUpgradeUnlocked = prefs[Keys.IS_UPGRADE_UNLOCKED] ?: false,
         )
     }
 
@@ -131,5 +133,12 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun updateStrictUnknownAppWatch(enabled: Boolean) {
         context.dataGuardDataStore.edit { it[Keys.STRICT_UNKNOWN_APP_WATCH] = enabled }
+    }
+
+    suspend fun updateUpgradeUnlocked(unlocked: Boolean) {
+        context.dataGuardDataStore.edit { prefs ->
+            prefs[Keys.IS_UPGRADE_UNLOCKED] = unlocked
+            prefs[Keys.STRICT_UNKNOWN_APP_WATCH] = unlocked
+        }
     }
 }

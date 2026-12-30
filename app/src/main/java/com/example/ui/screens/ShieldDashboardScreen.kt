@@ -154,17 +154,21 @@ fun ShieldDashboardScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    val upgraded = state.settings.isUpgradeUnlocked
                     Surface(
                         onClick = onOpenUpdateSheet,
                         shape = CircleShape,
-                        color = GuardBlueSoft,
-                        border = BorderStroke(1.dp, GuardBlue.copy(alpha = 0.35f)),
+                        color = if (upgraded) SafeEmeraldSoft else GuardBlueSoft,
+                        border = BorderStroke(
+                            1.dp,
+                            if (upgraded) SafeEmeraldBorder else GuardBlue.copy(alpha = 0.35f),
+                        ),
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .testTag("top_left_update_plus_button"),
+                            .testTag("top_left_upgrade_button"),
                     ) {
                         Row(
-                            modifier = Modifier.padding(start = 6.dp, end = 16.dp),
+                            modifier = Modifier.padding(start = 6.dp, end = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
@@ -172,21 +176,33 @@ fun ShieldDashboardScreen(
                                 modifier = Modifier
                                     .size(30.dp)
                                     .clip(CircleShape)
-                                    .background(GuardBlue),
+                                    .background(if (upgraded) SafeEmerald else GuardBlue),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Add,
-                                    contentDescription = "Update icon",
+                                    imageVector = if (upgraded) Icons.Rounded.CheckCircle else Icons.Rounded.Add,
+                                    contentDescription = "Upgrade icon",
                                     tint = PureWhite,
                                     modifier = Modifier.size(18.dp),
                                 )
                             }
                             Text(
-                                text = "Update",
+                                text = "Upgrade",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = GuardBlue,
+                                color = if (upgraded) SafeEmerald else GuardBlue,
                             )
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(PureWhite)
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                            ) {
+                                Text(
+                                    text = if (upgraded) "ACTIVE" else "₹120",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (upgraded) SafeEmerald else GuardBlue,
+                                )
+                            }
                         }
                     }
 

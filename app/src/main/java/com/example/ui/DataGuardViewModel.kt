@@ -230,6 +230,22 @@ class DataGuardViewModel(application: Application) : AndroidViewModel(applicatio
         _showUpdateSheet.value = false
     }
 
+    fun activateUpgradePreview() {
+        viewModelScope.launch {
+            repository.settingsRepository.updateUpgradeUnlocked(true)
+            _showUpdateSheet.value = false
+            _messages.tryEmit("₹120 Upgrade active — privacy enabled for every online app")
+        }
+    }
+
+    fun revertToFreePlan() {
+        viewModelScope.launch {
+            repository.settingsRepository.updateUpgradeUnlocked(false)
+            _showUpdateSheet.value = false
+            _messages.tryEmit("Switched back to Free plan")
+        }
+    }
+
     fun updateMaskPhoneInLogs(enabled: Boolean) {
         viewModelScope.launch { repository.settingsRepository.updateMaskPhoneInLogs(enabled) }
     }

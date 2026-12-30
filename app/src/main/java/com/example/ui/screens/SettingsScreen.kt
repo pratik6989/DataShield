@@ -160,14 +160,15 @@ fun SettingsScreen(
             }
         }
 
-        // Update v1.1 Info Card (No payment)
+        // Upgrade ₹120 Banner Card (Privacy in Every Online App)
         item(key = "update_info_card") {
+            val upgraded = state.settings.isUpgradeUnlocked
             CrispCard(
                 modifier = Modifier
                     .widthIn(max = 680.dp)
-                    .testTag("settings_update_card"),
-                containerColor = GuardBlueSoft.copy(alpha = 0.45f),
-                borderColor = GuardBlue.copy(alpha = 0.3f),
+                    .testTag("settings_upgrade_card"),
+                containerColor = if (upgraded) SafeEmeraldSoft.copy(alpha = 0.6f) else GuardBlueSoft.copy(alpha = 0.45f),
+                borderColor = if (upgraded) SafeEmerald.copy(alpha = 0.35f) else GuardBlue.copy(alpha = 0.3f),
                 onClick = onOpenUpdateSheet,
             ) {
                 Row(
@@ -181,29 +182,30 @@ fun SettingsScreen(
                         modifier = Modifier.weight(1f),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = "Update icon",
-                            tint = GuardBlue,
+                            imageVector = if (upgraded) Icons.Rounded.CheckCircle else Icons.Rounded.Add,
+                            contentDescription = "Upgrade icon",
+                            tint = if (upgraded) SafeEmerald else GuardBlue,
                             modifier = Modifier.size(24.dp),
                         )
                         Column {
                             Text(
-                                text = "Update v1.1",
+                                text = if (upgraded) "Upgrade Active" else "Upgrade · All-App Privacy",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = InkPrimary,
                             )
                             Text(
-                                text = "Extra privacy controls & smoother performance",
+                                text = if (upgraded) "Privacy protection enabled in every online app"
+                                else "Get privacy in every online app for ₹120",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = InkSecondary,
                             )
                         }
                     }
                     StatusPill(
-                        text = "Included",
-                        textColor = SafeEmerald,
-                        backgroundColor = SafeEmeraldSoft,
-                        icon = Icons.Rounded.CheckCircle,
+                        text = if (upgraded) "Active" else "₹120",
+                        textColor = if (upgraded) SafeEmerald else PureWhite,
+                        backgroundColor = if (upgraded) SafeEmeraldSoft else GuardBlue,
+                        icon = if (upgraded) Icons.Rounded.CheckCircle else Icons.Rounded.Add,
                     )
                 }
             }
@@ -526,11 +528,15 @@ fun SettingsScreen(
                     testTag = "include_sms_details_switch",
                 )
                 Spacer(modifier = Modifier.height(10.dp))
+                val upgraded = state.settings.isUpgradeUnlocked
                 ToggleSettingRow(
-                    title = "Strict All-App Intrusion Watch",
-                    subtitle = "Monitor suspicious login alerts from every app, not only listed platforms",
-                    checked = state.settings.strictUnknownAppWatch,
-                    onCheckedChange = onToggleStrictAppWatch,
+                    title = if (upgraded) "Strict All-App Intrusion Watch" else "Strict All-App Watch (₹120 Upgrade)",
+                    subtitle = if (upgraded) "Protecting every installed online app against unknown access"
+                    else "Upgrade for ₹120 to enable privacy in every online app",
+                    checked = upgraded && state.settings.strictUnknownAppWatch,
+                    onCheckedChange = { enabled ->
+                        if (upgraded) onToggleStrictAppWatch(enabled) else onOpenUpdateSheet()
+                    },
                     testTag = "strict_app_watch_switch",
                 )
             }

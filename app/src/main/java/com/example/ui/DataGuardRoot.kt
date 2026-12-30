@@ -272,6 +272,7 @@ fun DataGuardRoot(viewModel: DataGuardViewModel) {
                             onAddPlatform = viewModel::addPlatform,
                             onDeletePlatform = viewModel::deletePlatform,
                             onOpenNotificationAccess = openListenerAccess,
+                            onOpenUpgradeSheet = viewModel::openUpdateSheet,
                         )
 
                         AppTab.ALERTS -> AlertsScreen(
@@ -315,9 +316,12 @@ fun DataGuardRoot(viewModel: DataGuardViewModel) {
         )
     }
 
-    // Update v1.1 Privacy Summary Sheet (No payment)
+    // DataShield ₹120 Upgrade Sheet (Privacy in Every Online App)
     if (state.showUpdateSheet) {
         UpdateDetailsSheet(
+            isUpgradeUnlocked = state.settings.isUpgradeUnlocked,
+            onActivateUpgrade = viewModel::activateUpgradePreview,
+            onRevertToFree = viewModel::revertToFreePlan,
             onOpenSettings = {
                 viewModel.closeUpdateSheet()
                 viewModel.selectTab(AppTab.SETTINGS)

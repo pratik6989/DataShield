@@ -54,7 +54,7 @@ class IntrusionNotificationListener : NotificationListenerService() {
                     (pkg.contains("bank", ignoreCase = true) || pkg.contains("pay", ignoreCase = true) || pkg.contains("wallet", ignoreCase = true))
             }
 
-            val strictAllApps = settings.strictUnknownAppWatch
+            val strictAllApps = settings.isUpgradeUnlocked && settings.strictUnknownAppWatch
             val matchedKnown = matchedPlatform != null || bankingMatch != null
             if (!matchedKnown && !strictAllApps && threat.severity != com.example.data.AlertSeverity.CRITICAL) {
                 return@launch

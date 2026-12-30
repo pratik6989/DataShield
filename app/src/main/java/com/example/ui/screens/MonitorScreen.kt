@@ -91,6 +91,7 @@ fun MonitorScreen(
     onAddPlatform: (name: String, packageName: String, category: String, identifier: String) -> Unit,
     onDeletePlatform: (MonitoredAccountEntity) -> Unit,
     onOpenNotificationAccess: () -> Unit,
+    onOpenUpgradeSheet: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var emailInput by rememberSaveable(state.settings.lastScanEmail) {
@@ -179,6 +180,45 @@ fun MonitorScreen(
                     ) {
                         Text("Open Notification Access Settings", color = GuardBlue)
                     }
+                }
+            }
+        }
+
+        // Every Online App Privacy Banner (₹120 Upgrade)
+        item(key = "all_app_upgrade_banner") {
+            val upgraded = state.settings.isUpgradeUnlocked && state.settings.strictUnknownAppWatch
+            CrispCard(
+                modifier = Modifier
+                    .widthIn(max = 680.dp)
+                    .testTag("monitor_all_app_upgrade_card"),
+                containerColor = if (upgraded) SafeEmeraldSoft.copy(alpha = 0.55f) else GuardBlueSoft.copy(alpha = 0.45f),
+                borderColor = if (upgraded) SafeEmeraldBorder else GuardBlue.copy(alpha = 0.3f),
+                onClick = onOpenUpgradeSheet,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = if (upgraded) "Every Online App Protected" else "Privacy in Every Online App",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = InkPrimary,
+                        )
+                        Text(
+                            text = if (upgraded) "All-app intrusion watch is active across every installed app"
+                            else "Upgrade for ₹120 to watch every online app automatically",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = InkSecondary,
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    StatusPill(
+                        text = if (upgraded) "Active" else "₹120",
+                        textColor = if (upgraded) SafeEmerald else PureWhite,
+                        backgroundColor = if (upgraded) SafeEmeraldSoft else GuardBlue,
+                    )
                 }
             }
         }
